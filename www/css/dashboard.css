@@ -1,0 +1,661 @@
+/* 
+   Al-Aseel Phone Store Management System
+   Dashboard Specific Styles
+*/
+
+/* Dashboard Layout */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+/* Stats Cards Animation */
+.stat-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--accent-color);
+}
+
+.stat-card .stat-icon {
+    position: relative;
+    z-index: 1;
+}
+
+.stat-card .stat-icon::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    top: 0;
+    left: -100%;
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    100% {
+        left: 100%;
+    }
+}
+
+/* Chart Containers */
+.chart-container {
+    position: relative;
+    height: 300px;
+    padding: 10px;
+}
+
+.chart-container canvas {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+/* Quick Actions */
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.quick-action-btn {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+}
+
+.quick-action-btn:hover {
+    border-color: var(--primary-color);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.quick-action-btn i {
+    font-size: 30px;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.quick-action-btn span {
+    display: block;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+/* Recent Activity */
+.recent-activity {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.activity-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+    transition: background var(--transition-speed);
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-item:hover {
+    background: var(--light-bg);
+}
+
+.activity-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.activity-icon.sale {
+    background: rgba(56, 161, 105, 0.1);
+    color: var(--success-color);
+}
+
+.activity-icon.credit {
+    background: rgba(214, 158, 46, 0.1);
+    color: var(--warning-color);
+}
+
+.activity-icon.maintenance {
+    background: rgba(49, 130, 206, 0.1);
+    color: var(--info-color);
+}
+
+.activity-icon.expense {
+    background: rgba(229, 62, 62, 0.1);
+    color: var(--danger-color);
+}
+
+.activity-content {
+    flex: 1;
+}
+
+.activity-title {
+    font-weight: 500;
+    color: var(--text-color);
+    margin-bottom: 5px;
+}
+
+.activity-time {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+/* Sales Summary Cards */
+.sales-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.sales-summary-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.sales-summary-card .value {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.sales-summary-card .label {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-top: 5px;
+}
+
+.sales-summary-card .change {
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.sales-summary-card .change.positive {
+    color: var(--success-color);
+}
+
+.sales-summary-card .change.negative {
+    color: var(--danger-color);
+}
+
+/* Top Products */
+.top-products {
+    list-style: none;
+    padding: 0;
+}
+
+.top-products li {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.top-products li:last-child {
+    border-bottom: none;
+}
+
+.product-rank {
+    width: 30px;
+    height: 30px;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.product-rank.top-1 {
+    background: linear-gradient(135deg, #d4af37, #f4d03f);
+    color: var(--primary-color);
+}
+
+.product-info {
+    flex: 1;
+}
+
+.product-info .name {
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.product-info .sales {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.product-value {
+    font-weight: bold;
+    color: var(--success-color);
+}
+
+/* Monthly Comparison */
+.monthly-comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.comparison-item {
+    text-align: center;
+    padding: 20px;
+}
+
+.comparison-item h4 {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.comparison-item p {
+    color: var(--text-light);
+    font-size: 13px;
+}
+
+.comparison-bar {
+    height: 8px;
+    background: var(--light-bg);
+    border-radius: 4px;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+.comparison-bar .fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s ease;
+}
+
+.comparison-bar .fill.current {
+    background: var(--primary-color);
+}
+
+.comparison-bar .fill.previous {
+    background: var(--text-light);
+}
+
+/* Debt Overview */
+.debt-overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.debt-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.debt-card .amount {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.debt-card .amount.total {
+    color: var(--primary-color);
+}
+
+.debt-card .amount.paid {
+    color: var(--success-color);
+}
+
+.debt-card .amount.remaining {
+    color: var(--danger-color);
+}
+
+.debt-card .label {
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+/* Inventory Alerts */
+.stock-alerts {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.stock-alert-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.stock-alert-item:last-child {
+    border-bottom: none;
+}
+
+.stock-alert-item .product-name {
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.stock-alert-item .stock-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stock-alert-item .stock-count {
+    font-weight: bold;
+}
+
+.stock-alert-item .stock-count.low {
+    color: var(--warning-color);
+}
+
+.stock-alert-item .stock-count.critical {
+    color: var(--danger-color);
+}
+
+.stock-alert-item .reorder-btn {
+    padding: 5px 10px;
+    font-size: 11px;
+}
+
+/* Maintenance Summary */
+.maintenance-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.maintenance-stat {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.maintenance-stat .count {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.maintenance-stat .count.pending {
+    color: var(--warning-color);
+}
+
+.maintenance-stat .count.completed {
+    color: var(--success-color);
+}
+
+.maintenance-stat .count.delivered {
+    color: var(--info-color);
+}
+
+.maintenance-stat .label {
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+/* Calendar Widget */
+.calendar-widget {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.calendar-header h4 {
+    font-size: 18px;
+    color: var(--primary-color);
+}
+
+.calendar-nav {
+    display: flex;
+    gap: 5px;
+}
+
+.calendar-nav button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--border-color);
+    background: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+}
+
+.calendar-nav button:hover {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.calendar-day-header {
+    text-align: center;
+    font-weight: bold;
+    font-size: 12px;
+    color: var(--text-light);
+    padding: 5px;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 5px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+}
+
+.calendar-day:hover {
+    background: var(--light-bg);
+}
+
+.calendar-day.today {
+    background: var(--primary-color);
+    color: white;
+}
+
+.calendar-day.has-event {
+    position: relative;
+}
+
+.calendar-day.has-event::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    width: 5px;
+    height: 5px;
+    background: var(--accent-color);
+    border-radius: 50%;
+}
+
+/* Responsive Dashboard */
+@media (max-width: 1200px) {
+    .sales-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .debt-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .maintenance-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .sales-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .monthly-comparison {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .stat-card::before {
+        width: 100%;
+        height: 4px;
+        top: auto;
+        bottom: 0;
+    }
+}
+
+/* Print Styles for Dashboard */
+@media print {
+    .sidebar,
+    .top-header,
+    .quick-actions,
+    .btn {
+        display: none !important;
+    }
+
+    .main-content {
+        margin: 0;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+}
+
+/* Dashboard Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stat-card {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+.stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stat-card:nth-child(2) { animation-delay: 0.2s; }
+.stat-card:nth-child(3) { animation-delay: 0.3s; }
+.stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+/* Dashboard Theme Variations */
+.dashboard-stats .stat-card:nth-child(1) .stat-icon {
+    background: linear-gradient(135deg, #1a365d, #2c5282);
+}
+
+.dashboard-stats .stat-card:nth-child(2) .stat-icon {
+    background: linear-gradient(135deg, #38a169, #48bb78);
+}
+
+.dashboard-stats .stat-card:nth-child(3) .stat-icon {
+    background: linear-gradient(135deg, #d69e2e, #ecc94b);
+}
+
+.dashboard-stats .stat-card:nth-child(4) .stat-icon {
+    background: linear-gradient(135deg, #3182ce, #4299e1);
+}
+
+/* Tooltip Styles */
+[data-tooltip] {
+    position: relative;
+}
+
+[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px 10px;
+    background: var(--dark-bg);
+    color: white;
+    font-size: 12px;
+    border-radius: 5px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-speed);
+    z-index: 1000;
+}
+
+[data-tooltip]:hover::after {
+    opacity: 1;
+    visibility: visible;
+    bottom: calc(100% + 5px);
+}
+
+/* Focus States */
+.btn:focus,
+.form-control:focus,
+.form-select:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(26, 54, 93, 0.2);
+}
+
+/* Dark Mode Support (Optional) */
+@media (prefers-color-scheme: dark) {
+    /* Add dark mode styles if needed */
+}

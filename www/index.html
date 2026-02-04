@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: * blob: file:">
+    <title>الاصيل فون - إدارة محل الجوالات</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="./assets/ss.png">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="store-logo">
+                    <img src="./assets/ss.png" alt="الاصيل فون" style="width: 70px; height: 70px; object-fit: contain; border-radius: 50%;">
+                </div>
+                <h1>الاصيل فون</h1>
+                <p>نظام إدارة محل الجوالات</p>
+            </div>
+            <form id="login-form">
+                <div class="mb-3">
+                    <label class="form-label">اسم المستخدم</label>
+                    <input type="text" class="form-control" id="username" placeholder="أدخل اسم المستخدم" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">كلمة المرور</label>
+                    <input type="password" class="form-control" id="password" placeholder="أدخل كلمة المرور" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </button>
+                <div id="login-error" class="text-danger mt-2 text-center" style="display: none;"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app-container" class="app-container" style="display: none;">
+        <!-- Vertical Tab Bar -->
+        <nav id="vertical-tabs" class="vertical-tabs">
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#" data-page="dashboard">
+                        <i class="fas fa-home"></i>
+                        <span>الرئيسية</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-page="inventory">
+                        <i class="fas fa-box"></i>
+                        <span>المخزون</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-page="pos">
+                        <i class="fas fa-cash-register"></i>
+                        <span>نظام البيع</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-page="credit">
+                        <i class="fas fa-hand-holding-usd"></i>
+                        <span>الديون</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-page="maintenance">
+                        <i class="fas fa-tools"></i>
+                        <span>الصيانة</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-page="returns">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>المرتجعات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-page="expenses">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <span>المصاريف</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" data-page="reports">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>التقارير</span>
+                    </a>
+                </li>
+                <li class="nav-item admin-only" style="display: none;">
+                    <a class="nav-link" href="#" data-page="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>الإعدادات</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>تسجيل الخروج</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <button id="sidebar-toggle" class="btn btn-toggle" title="القائمة">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-title">
+                    <h2 id="page-title">الرئيسية</h2>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-icon" id="fullscreen-btn" title="ملء الشاشة">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                    <div class="user-info">
+                        <span id="current-user">المستخدم</span>
+                        <span id="user-role" class="badge bg-secondary">كاشير</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Dashboard Page -->
+                <div id="dashboard-page" class="page active">
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-primary">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-products">0</h3>
+                                <p>إجمالي المنتجات</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-success">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="today-sales">0</h3>
+                                <p>مبيعات اليوم</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-warning">
+                                <i class="fas fa-hand-holding-usd"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="total-debts">0</h3>
+                                <p>إجمالي الديون</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon bg-info">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="pending-maintenance">0</h3>
+                                <p>أجهزة قيد الصيانة</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-chart-line"></i> المبيعات اليومية</h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="daily-sales-chart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-exclamation-triangle"></i> تنبيهات المخزون</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul id="low-stock-alerts" class="list-group"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventory Page -->
+                <div id="inventory-page" class="page">
+                    <div class="card mb-4">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5><i class="fas fa-box"></i> إدارة المخزون</h5>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#add-product-modal">
+                                <i class="fas fa-plus"></i> إضافة منتج
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <input type="text" class="form-control" id="search-inventory" placeholder="بحث بالاسم أو IMEI...">
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-select" id="filter-category">
+                                        <option value="">كل التصنيفات</option>
+                                        <option value="phones">أجهزة</option>
+                                        <option value="accessories">إكسسوارات</option>
+                                        <option value="spare_parts">قطع غيار</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <button class="btn btn-secondary w-100" id="export-inventory-btn">
+                                        <i class="fas fa-file-export"></i> تصدير
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-striped" id="inventory-table">
+                                    <thead>
+                                        <tr>
+                                            <th>الاسم</th>
+                                            <th>التصنيف</th>
+                                            <th>IMEI/الكود</th>
+                                            <th>الكمية</th>
+                                            <th>سعر الشراء</th>
+                                            <th>سعر البيع (س)</th>
+                                            <th>سعر البيع (ي)</th>
+                                            <th>الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- POS Page -->
+                <div id="pos-page" class="page">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-cash-register"></i> نقطة البيع</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" id="pos-search" placeholder="بحث بالاسم أو IMEI أو الباركود...">
+                                                <button class="btn btn-primary" id="scan-barcode-btn">
+                                                    <i class="fas fa-barcode"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <select class="form-select" id="pos-category-filter">
+                                                <option value="">كل التصنيفات</option>
+                                                <option value="phones">أجهزة</option>
+                                                <option value="accessories">إكسسوارات</option>
+                                                <option value="spare_parts">قطع غيار</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="pos-products-grid" id="pos-products-grid"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-shopping-cart"></i> السلة</h5>
+                                    <button class="btn btn-sm btn-danger" id="clear-cart-btn">تفريغ</button>
+                                </div>
+                                <div class="card-body">
+                                    <div id="cart-items" class="cart-items"></div>
+                                    <hr>
+                                    <div class="cart-summary">
+                                        <div class="d-flex justify-content-between">
+                                            <span>المجموع:</span>
+                                            <span id="cart-total">0 ر.س</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span>الضريبة:</span>
+                                            <span id="cart-tax">0 ر.س</span>
+                                        </div>
+                                        <hr>
+                                        <div class="d-flex justify-content-between fw-bold">
+                                            <span>الإجمالي:</span>
+                                            <span id="cart-final-total">0 ر.س</span>
+                                        </div>
+                                    </div>
+                                    <div class="mt-3">
+                                        <label class="form-label">طريقة الدفع</label>
+                                        <select class="form-select" id="payment-method">
+                                            <option value="cash">نقدي</option>
+                                            <option value="card">بطاقة شبكة</option>
+                                            <option value="credit">آجل</option>
+                                        </select>
+                                    </div>
+                                    <div class="mt-3">
+                                        <label class="form-label">العملة</label>
+                                        <select class="form-select" id="sale-currency">
+                                            <option value="sar">ريال سعودي (ر.س)</option>
+                                            <option value="yer">ريال يمني (ر.ي)</option>
+                                        </select>
+                                    </div>
+                                    <div class="mt-3" id="customer-info-section" style="display: none;">
+                                        <label class="form-label">اسم العميل</label>
+                                        <input type="text" class="form-control" id="customer-name" placeholder="اختياري">
+                                        <label class="form-label mt-2">رقم الجوال</label>
+                                        <input type="text" class="form-control" id="customer-phone" placeholder="للديون فقط">
+                                    </div>
+                                    <div class="mt-3">
+                                        <button class="btn btn-success w-100 btn-lg" id="complete-sale-btn">
+                                            <i class="fas fa-check"></i> إتمام البيع
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Credit Page -->
+                <div id="credit-page" class="page">
+                    <div class="card mb-4">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5><i class="fas fa-hand-holding-usd"></i> إدارة الديون</h5>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#add-customer-modal">
+                                <i class="fas fa-user-plus"></i> إضافة عميل
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <input type="text" class="form-control" id="search-customer" placeholder="بحث بالاسم أو رقم الجوال...">
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-striped" id="customers-table">
+                                    <thead>
+                                        <tr>
+                                            <th>الاسم</th>
+                                            <th>رقم الجوال</th>
+                                            <th>إجمالي المشتريات</th>
+                                            <th>المدفوع</th>
+                                            <th>المتبقي</th>
+                                            <th>آخر دفعة</th>
+                                            <th>الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Maintenance Page -->
+                <div id="maintenance-page" class="page">
+                    <div class="card mb-4">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5><i class="fas fa-tools"></i> قسم الصيانة</h5>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#add-maintenance-modal">
+                                <i class="fas fa-plus"></i> استلام جهاز
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <ul class="nav nav-tabs mb-3" id="maintenance-tabs">
+                                <li class="nav-item">
+                                    <a class="nav-link active" href="#pending" data-bs-toggle="tab">قيد الإصلاح</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#completed" data-bs-toggle="tab">مكتمل</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#delivered" data-bs-toggle="tab">تم التسليم</a>
+                                </li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane active" id="pending">
+                                    <div class="table-responsive">
+                                        <table class="table table-striped" id="maintenance-pending-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>رقم التذكرة</th>
+                                                    <th>اسم العميل</th>
+                                                    <th>رقم الجوال</th>
+                                                    <th>وصف العطل</th>
+                                                    <th>السعر</th>
+                                                    <th>الدفع</th>
+                                                    <th>تاريخ الاستلام</th>
+                                                    <th>الحالة</th>
+                                                    <th>الإجراءات</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="tab-pane" id="completed">
+                                    <div class="table-responsive">
+                                        <table class="table table-striped" id="maintenance-completed-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>رقم التذكرة</th>
+                                                    <th>اسم العميل</th>
+                                                    <th>رقم الجوال</th>
+                                                    <th>وصف العطل</th>
+                                                    <th>السعر</th>
+                                                    <th>الدفع</th>
+                                                    <th>تاريخ الاستلام</th>
+                                                    <th>تاريخ الانتهاء</th>
+                                                    <th>الإجراءات</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="tab-pane" id="delivered">
+                                    <div class="table-responsive">
+                                        <table class="table table-striped" id="maintenance-delivered-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>رقم التذكرة</th>
+                                                    <th>اسم العميل</th>
+                                                    <th>رقم الجوال</th>
+                                                    <th>وصف العطل</th>
+                                                    <th>السعر</th>
+                                                    <th>الدفع</th>
+                                                    <th>تاريخ التسليم</th>
+                                                    <th>الإجراءات</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Returns & Exchanges Page -->
+                <div id="returns-page" class="page">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card mb-4">
+                                <div class="card-header bg-primary text-white">
+                                    <h5><i class="fas fa-undo"></i> استلام منتج مرجوع</h5>
+                                </div>
+                                <div class="card-body">
+                                    <form id="return-form">
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold">مسح IMEI أو الباركود للمنتج المرجوع</label>
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" id="return-imei" placeholder="أدخل IMEI أو امسح الباركود">
+                                                <button class="btn btn-primary" type="button" id="scan-return-imei-btn">
+                                                    <i class="fas fa-barcode"></i>
+                                                </button>
+                                            </div>
+                                            <small class="text-muted">امسح الجهاز المرتجع أو أدخل رقم IMEI الخاص به</small>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold">اسم العميل</label>
+                                            <input type="text" class="form-control" id="return-customer-name" placeholder="اسم العميل (اختياري)">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold">رقم جوال العميل</label>
+                                            <input type="text" class="form-control" id="return-customer-phone" placeholder="رقم الجوال (اختياري)">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold">سبب الإرجاع/الاستبدال</label>
+                                            <select class="form-select" id="return-reason">
+                                                <option value="defective">منتج معيب</option>
+                                                <option value="wrong_item">منتج مختلف عن المطلوب</option>
+                                                <option value="size">مقاس غير مناسب</option>
+                                                <option value="changed_mind">تغيير رأي</option>
+                                                <option value="other">أخرى</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold">حالة المنتج المرجوع</label>
+                                            <select class="form-select" id="return-condition">
+                                                <option value="good">حالة جيدة - قابل للبيع مرة أخرى</option>
+                                                <option value="damaged">تالف - لا يمكن بيعه</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold">ملاحظات</label>
+                                            <textarea class="form-control" id="return-notes" rows="2" placeholder="أي ملاحظات إضافية..."></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary w-100 btn-lg">
+                                            <i class="fas fa-check"></i> استلام المنتج المرجوع
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-4">
+                                <div class="card-header bg-success text-white">
+                                    <h5><i class="fas fa-exchange-alt"></i> إضافة منتج بديل (اختياري)</h5>
+                                </div>
+                                <div class="card-body">
+                                    <form id="exchange-form">
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold">اختر منتج بديل من المخزون</label>
+                                            <select class="form-select" id="exchange-product">
+                                                <option value="">-- اختر منتج --</option>
+                                            </select>
+                                            <small class="text-muted">إذا كان العميل سيختار منتج بديل</small>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold">العملة</label>
+                                            <select class="form-select" id="exchange-currency">
+                                                <option value="sar">ريال سعودي (ر.س)</option>
+                                                <option value="yer">ريال يمني (ر.ي)</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label fw-bold">فرق السعر</label>
+                                            <select class="form-select" id="exchange-payment-method">
+                                                <option value="no_change">لا يوجد فرق بالسعر</option>
+                                                <option value="refund">استرداد للمبلغ (المنتج البديل أرخص)</option>
+                                                <option value="additional">دفع فرق السعر (المنتج البديل أغلى)</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3" id="exchange-amount-section">
+                                            <label class="form-label fw-bold">مبلغ الفروقات</label>
+                                            <input type="number" class="form-control" id="exchange-amount" placeholder="أدخل المبلغ">
+                                            <small class="text-muted">المبلغ الذي سيتم استرداده أو دفعه</small>
+                                        </div>
+                                        <button type="submit" class="btn btn-success w-100 btn-lg">
+                                            <i class="fas fa-check-circle"></i> إتمام الاستبدال
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- معلومات العملية الحالية -->
+                    <div class="card mb-4" id="current-return-info" style="display: none;">
+                        <div class="card-header bg-info text-white">
+                            <h5><i class="fas fa-info-circle"></i> تفاصيل العملية الحالية</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <strong>المنتج المرجوع:</strong>
+                                    <span id="info-returned-product">-</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <strong>العميل:</strong>
+                                    <span id="info-customer">-</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <strong>الحالة:</strong>
+                                    <span id="info-condition">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5><i class="fas fa-history"></i> سجل المرتجعات والاستبدالات</h5>
+                            <button class="btn btn-secondary" onclick="App.loadReturnsHistory()">
+                                <i class="fas fa-sync"></i> تحديث
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover" id="returns-table">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th>التاريخ والوقت</th>
+                                            <th>المنتج المرجوع</th>
+                                            <th>العميل</th>
+                                            <th>المنتج البديل</th>
+                                            <th>فرق السعر</th>
+                                            <th>الحالة</th>
+                                            <th>ملاحظات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Expenses Page -->
+                <div id="expenses-page" class="page">
+                    <div class="card mb-4">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5><i class="fas fa-file-invoice-dollar"></i> المصاريف</h5>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#add-expense-modal">
+                                <i class="fas fa-plus"></i> إضافة مصروف
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-3">
+                                <div class="col-md-3">
+                                    <input type="date" class="form-control" id="expense-date-filter">
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-select" id="expense-category-filter">
+                                        <option value="">كل الأنواع</option>
+                                        <option value="rent">إيجار</option>
+                                        <option value="salaries">رواتب</option>
+                                        <option value="utilities">فواتير</option>
+                                        <option value="other">أخرى</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-striped" id="expenses-table">
+                                    <thead>
+                                        <tr>
+                                            <th>التاريخ</th>
+                                            <th>النوع</th>
+                                            <th>الوصف</th>
+                                            <th>المبلغ</th>
+                                            <th>العملة</th>
+                                            <th>الإجراءات</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                            <div class="mt-3">
+                                <h4>إجمالي المصاريف: <span id="total-expenses">0</span></h4>
+                                <p class="text-muted">
+                                    <span id="total-expenses-sar">0 ر.س</span> | 
+                                    <span id="total-expenses-yer">0 ر.ي</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Page -->
+                <div id="reports-page" class="page">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-filter"></i> نوع التقرير</h5>
+                                </div>
+                                <div class="card-body">
+                                    <select class="form-select mb-3" id="report-type">
+                                        <option value="sales">تقرير المبيعات</option>
+                                        <option value="profits">تقرير الأرباح</option>
+                                        <option value="debts">تقرير الديون</option>
+                                        <option value="inventory">تقرير الجرد</option>
+                                        <option value="maintenance">تقرير الصيانة</option>
+                                    </select>
+                                    <div class="mb-3">
+                                        <label class="form-label">من تاريخ</label>
+                                        <input type="date" class="form-control" id="report-from-date">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">إلى تاريخ</label>
+                                        <input type="date" class="form-control" id="report-to-date">
+                                    </div>
+                                    <button class="btn btn-primary w-100" id="generate-report-btn">
+                                        <i class="fas fa-file-alt"></i> إنشاء التقرير
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="card">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <h5><i class="fas fa-chart-bar"></i> نتائج التقرير</h5>
+                                    <button class="btn btn-secondary" id="print-report-btn">
+                                        <i class="fas fa-print"></i> طباعة
+                                    </button>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="report-chart"></canvas>
+                                    <div class="table-responsive mt-3">
+                                        <table class="table table-striped" id="report-table">
+                                            <thead></thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Page (Admin Only) -->
+                <div id="settings-page" class="page">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-store"></i> إعدادات المتجر</h5>
+                                </div>
+                                <div class="card-body">
+                                    <form id="store-settings-form">
+                                        <div class="mb-3">
+                                            <label class="form-label">اسم المتجر</label>
+                                            <input type="text" class="form-control" id="store-name" value="الاصيل فون">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">العنوان</label>
+                                            <textarea class="form-control" id="store-address" rows="2"></textarea>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">رقم الهاتف</label>
+                                            <input type="text" class="form-control" id="store-phone">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">حد التنبيه للمخزون</label>
+                                            <input type="number" class="form-control" id="min-stock-alert" value="5">
+                                        </div>
+                                        <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-users-cog"></i> إدارة المستخدمين</h5>
+                                </div>
+                                <div class="card-body">
+                                    <button class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#add-user-modal">
+                                        <i class="fas fa-user-plus"></i> إضافة مستخدم
+                                    </button>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped" id="users-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>اسم المستخدم</th>
+                                                    <th>الدور</th>
+                                                    <th>تاريخ الإنشاء</th>
+                                                    <th>الإجراءات</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5><i class="fas fa-database"></i> النسخ الاحتياطي</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-grid gap-2">
+                                        <button class="btn btn-success" id="backup-btn">
+                                            <i class="fas fa-download"></i> تصدير نسخة احتياطية
+                                        </button>
+                                        <button class="btn btn-warning" id="restore-btn">
+                                            <i class="fas fa-upload"></i> استعادة من نسخة احتياطية
+                                        </button>
+                                        <input type="file" id="restore-file" accept=".json" style="display: none;">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add Product Modal -->
+    <div class="modal fade" id="add-product-modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">إضافة منتج جديد</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="add-product-form">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">اسم المنتج</label>
+                                <input type="text" class="form-control" id="product-name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">التصنيف</label>
+                                <select class="form-select" id="product-category" required>
+                                    <option value="phones">جهاز</option>
+                                    <option value="accessories">إكسسوار</option>
+                                    <option value="spare_parts">قطعة غيار</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">IMEI / الكود</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="product-imei" required>
+                                    <button class="btn btn-outline-primary" type="button" id="scan-product-imei-btn" title="مسح رمز IMEI">
+                                        <i class="fas fa-barcode"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">الكمية</label>
+                                <input type="number" class="form-control" id="product-quantity" min="1" value="1" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">سعر الشراء</label>
+                                <input type="number" class="form-control" id="product-cost" min="0" step="0.01" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">سعر البيع (السعودي)</label>
+                                <input type="number" class="form-control" id="product-price-sar" min="0" step="0.01" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">سعر البيع (اليمني)</label>
+                                <input type="number" class="form-control" id="product-price-yer" min="0" step="0.01" required>
+                            </div>
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label">ملاحظات</label>
+                                <textarea class="form-control" id="product-notes" rows="2"></textarea>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                            <button type="submit" class="btn btn-primary">إضافة</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Product Modal -->
+    <div class="modal fade" id="edit-product-modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">تعديل المنتج</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="edit-product-form">
+                        <input type="hidden" id="edit-product-id">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">اسم المنتج</label>
+                                <input type="text" class="form-control" id="edit-product-name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">التصنيف</label>
+                                <select class="form-select" id="edit-product-category" required>
+                                    <option value="phones">جهاز</option>
+                                    <option value="accessories">إكسسوار</option>
+                                    <option value="spare_parts">قطعة غيار</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">IMEI / الكود</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="edit-product-imei" required>
+                                    <button class="btn btn-outline-primary" type="button" id="scan-edit-product-imei-btn" title="مسح رمز IMEI">
+                                        <i class="fas fa-barcode"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">الكمية</label>
+                                <input type="number" class="form-control" id="edit-product-quantity" min="1" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">سعر الشراء</label>
+                                <input type="number" class="form-control" id="edit-product-cost" min="0" step="0.01" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">سعر البيع (السعودي)</label>
+                                <input type="number" class="form-control" id="edit-product-price-sar" min="0" step="0.01" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">سعر البيع (اليمني)</label>
+                                <input type="number" class="form-control" id="edit-product-price-yer" min="0" step="0.01" required>
+                            </div>
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label">ملاحظات</label>
+                                <textarea class="form-control" id="edit-product-notes" rows="2"></textarea>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                            <button type="submit" class="btn btn-primary">حفظ التعديلات</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Customer Modal -->
+    <div class="modal fade" id="add-customer-modal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">إضافة عميل جديد</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="add-customer-form">
+                        <div class="mb-3">
+                            <label class="form-label">اسم العميل</label>
+                            <input type="text" class="form-control" id="customer-name-input" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">رقم الجوال</label>
+                            <input type="text" class="form-control" id="customer-phone-input" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">العنوان</label>
+                            <textarea class="form-control" id="customer-address" rows="2"></textarea>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                            <button type="submit" class="btn btn-primary">إضافة</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Details Modal -->
+    <div class="modal fade" id="customer-details-modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">تفاصيل العميل</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <strong>الاسم:</strong> <span id="customer-detail-name"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <strong>رقم الجوال:</strong> <span id="customer-detail-phone"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <strong>المتبقي:</strong> <span id="customer-detail-balance" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <ul class="nav nav-tabs mb-3" id="customer-detail-tabs">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#customer-purchases" data-bs-toggle="tab">المشتريات</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#customer-payments" data-bs-toggle="tab">الدفعات</a>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="customer-purchases">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>التاريخ</th>
+                                        <th>المنتجات</th>
+                                        <th>الإجمالي</th>
+                                        <th>المدفوع</th>
+                                        <th>المتبقي</th>
+                                        <th>العملة</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customer-purchases-body"></tbody>
+                            </table>
+                        </div>
+                        <div class="tab-pane" id="customer-payments">
+                            <div class="mb-3">
+                                <h6>تسديد جزئي</h6>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <input type="number" class="form-control" id="payment-amount" placeholder="المبلغ">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <select class="form-select" id="payment-currency">
+                                            <option value="sar">ريال سعودي (ر.س)</option>
+                                            <option value="yer">ريال يمني (ر.ي)</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <button class="btn btn-success" id="add-payment-btn">إضافة دفعة</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>التاريخ</th>
+                                        <th>المبلغ</th>
+                                        <th>العملة</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customer-payments-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Maintenance Modal -->
+    <div class="modal fade" id="add-maintenance-modal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">استلام جهاز للصيانة</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="add-maintenance-form">
+                        <div class="mb-3">
+                            <label class="form-label">اسم العميل</label>
+                            <input type="text" class="form-control" id="maint-customer-name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">رقم الجوال</label>
+                            <input type="text" class="form-control" id="maint-customer-phone" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">نوع الجهاز</label>
+                            <input type="text" class="form-control" id="maint-device-type" placeholder="مثلاً: آيفون 13" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">IMEI (اختياري)</label>
+                            <input type="text" class="form-control" id="maint-device-imei">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">وصف العطل</label>
+                            <textarea class="form-control" id="maint-problem" rows="3" required></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">السعر المتوقع</label>
+                                <input type="number" class="form-control" id="maint-estimated-price" min="0" step="0.01" placeholder="المبلغ">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">العملة</label>
+                                <select class="form-select" id="maint-currency">
+                                    <option value="sar">ريال سعودي (ر.س)</option>
+                                    <option value="yer">ريال يمني (ر.ي)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">المبلغ المدفوع</label>
+                                <input type="number" class="form-control" id="maint-paid-amount" min="0" step="0.01" value="0" placeholder="0">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">حالة الدفع</label>
+                                <select class="form-select" id="maint-payment-status">
+                                    <option value="unpaid">غير مدفوع</option>
+                                    <option value="partial">جزئي</option>
+                                    <option value="paid">مدفوع</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">موعد التسليم المتوقع</label>
+                            <input type="date" class="form-control" id="maint-delivery-date">
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                            <button type="submit" class="btn btn-primary">استلام الجهاز</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Maintenance Details Modal -->
+    <div class="modal fade" id="maintenance-details-modal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">تفاصيل الصيانة</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="maintenance-details-content"></div>
+                    <hr>
+                    <div class="row mb-3">
+                        <div class="col-md-3">
+                            <label class="form-label">السعر المتوقع</label>
+                            <input type="number" class="form-control" id="maint-estimated-price-update" min="0" step="0.01">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">المدفوع</label>
+                            <input type="number" class="form-control" id="maint-paid-update" min="0" step="0.01">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">العملة</label>
+                            <select class="form-select" id="maint-currency-update">
+                                <option value="sar">ريال سعودي (ر.س)</option>
+                                <option value="yer">ريال يمني (ر.ي)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">حالة الدفع</label>
+                            <select class="form-select" id="maint-payment-update">
+                                <option value="unpaid">غير مدفوع</option>
+                                <option value="partial">جزئي</option>
+                                <option value="paid">مدفوع</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-success w-100 mb-3" id="update-maint-payment-btn">
+                        <i class="fas fa-save"></i> تحديث الدفع
+                    </button>
+                    <hr>
+                    <div class="mt-3">
+                        <label class="form-label">تحديث الحالة</label>
+                        <select class="form-select" id="maint-status-update">
+                            <option value="pending">قيد الإصلاح</option>
+                            <option value="completed">مكتمل</option>
+                            <option value="delivered">تم التسليم</option>
+                        </select>
+                        <button class="btn btn-primary mt-2" id="update-maint-status-btn">تحديث</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Expense Modal -->
+    <div class="modal fade" id="add-expense-modal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">إضافة مصروف</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="add-expense-form">
+                        <div class="mb-3">
+                            <label class="form-label">التاريخ</label>
+                            <input type="date" class="form-control" id="expense-date" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">النوع</label>
+                            <select class="form-select" id="expense-type" required>
+                                <option value="rent">إيجار</option>
+                                <option value="salaries">رواتب</option>
+                                <option value="utilities">فواتير</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">المبلغ</label>
+                            <input type="number" class="form-control" id="expense-amount" min="0" step="0.01" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">العملة</label>
+                            <select class="form-select" id="expense-currency" required>
+                                <option value="sar">ريال سعودي (ر.س)</option>
+                                <option value="yer">ريال يمني (ر.ي)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">الوصف</label>
+                            <textarea class="form-control" id="expense-description" rows="2"></textarea>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                            <button type="submit" class="btn btn-primary">إضافة</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div class="modal fade" id="add-user-modal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">إضافة مستخدم جديد</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="add-user-form">
+                        <div class="mb-3">
+                            <label class="form-label">اسم المستخدم</label>
+                            <input type="text" class="form-control" id="new-username" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">كلمة المرور</label>
+                            <input type="password" class="form-control" id="new-password" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">الدور</label>
+                            <select class="form-select" id="new-user-role" required>
+                                <option value="admin">مدير</option>
+                                <option value="cashier">كاشير</option>
+                            </select>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                            <button type="submit" class="btn btn-primary">إضافة</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Receipt Modal -->
+    <div class="modal fade" id="receipt-modal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">الفاتورة</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="receipt-content" class="receipt"></div>
+                    <div class="mt-3 d-grid gap-2">
+                        <button class="btn btn-primary" id="print-receipt-btn">
+                            <i class="fas fa-print"></i> طباعة
+                        </button>
+                        <button class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+    <!-- JavaScript Libraries (CDN for browser testing) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/print-js@1.6.0/dist/print.min.js"></script>
+    
+    <!-- Application Scripts -->
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
